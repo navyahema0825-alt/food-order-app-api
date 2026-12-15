@@ -1,0 +1,22 @@
+# Render Blueprint for the API (this repo's root is the server)
+services:
+  - type: web
+    name: foodgo-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_PAYMENTS
+        value: "true"        # remove once Razorpay keys are set
+      - key: SEED_ON_START
+        value: "false"
+      - key: MONGO_URI
+        sync: false          # paste your MongoDB Atlas connection string
+      - key: CLIENT_URL
+        sync: false          # https://foodgo-orpin.vercel.app

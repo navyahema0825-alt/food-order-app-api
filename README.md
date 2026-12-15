@@ -1,6 +1,6 @@
 # food-order-app-api
 
-Express + MongoDB + Socket.io API for the FoodGo food delivery app (customer, delivery partner and admin roles).
+Express + MongoDB + Socket.io API for the Quickbites food delivery app (customer, delivery partner and admin roles).
 
 ## Run
 ```bash

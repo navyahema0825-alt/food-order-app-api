@@ -69,7 +69,7 @@ exports.verifyPayment = asyncHandler(async (req, res) => {
   const order = await Order.create({
     user: req.user._id,
     restaurant: cart.restaurant._id,
-    items: cart.items.map((l) => ({ item: l.item, name: l.name, price: l.price, qty: l.qty })),
+    items: cart.items.map((l) => ({ item: l.item, name: l.name, i18n: l.i18n, price: l.price, qty: l.qty })),
     address,
     pricing: { subtotal: cart.subtotal, deliveryFee: cart.deliveryFee, total: cart.total },
     payment: { razorpayOrderId: razorpay_order_id, paymentId: razorpay_payment_id, status: 'paid' },
@@ -81,7 +81,7 @@ exports.verifyPayment = asyncHandler(async (req, res) => {
 });
 
 const populateOrder = (q) =>
-  q.populate('restaurant', 'name image address location').populate('deliveryBoy', 'name phone').populate('user', 'name phone');
+  q.populate('restaurant', 'name image address location i18n').populate('deliveryBoy', 'name phone').populate('user', 'name phone');
 
 exports.myOrders = asyncHandler(async (req, res) => {
   const page = Math.max(parseInt(req.query.page) || 1, 1);

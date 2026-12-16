@@ -6,7 +6,7 @@ const { calculateTotals } = require('../utils/pricing');
 
 // Builds the cart response with live prices from the DB
 async function buildCart(userId) {
-  const cart = await Cart.findOne({ user: userId }).populate('items.item').populate('restaurant', 'name image deliveryFee');
+  const cart = await Cart.findOne({ user: userId }).populate('items.item').populate('restaurant', 'name image deliveryFee i18n');
   if (!cart || !cart.items.length) {
     return { restaurant: null, items: [], subtotal: 0, deliveryFee: 0, total: 0 };
   }
@@ -15,6 +15,7 @@ async function buildCart(userId) {
     .map((l) => ({
       item: l.item._id,
       name: l.item.name,
+      i18n: l.item.i18n,
       image: l.item.image,
       price: l.item.price,
       isAvailable: l.item.isAvailable,

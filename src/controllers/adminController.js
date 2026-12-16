@@ -5,8 +5,8 @@ const Order = require('../models/Order');
 const { AppError, asyncHandler, ok, pick } = require('../utils/helpers');
 const { updateOrderStatus } = require('../utils/orderStatus');
 
-const RESTAURANT_FIELDS = ['name', 'description', 'image', 'cuisine', 'address', 'location', 'deliveryFee', 'isActive'];
-const ITEM_FIELDS = ['restaurant', 'name', 'description', 'price', 'image', 'category', 'isVeg', 'isAvailable'];
+const RESTAURANT_FIELDS = ['name', 'description', 'image', 'cuisine', 'address', 'location', 'deliveryFee', 'isActive', 'i18n'];
+const ITEM_FIELDS = ['restaurant', 'name', 'description', 'price', 'image', 'category', 'isVeg', 'isAvailable', 'i18n'];
 
 const pageParams = (q) => {
   const page = Math.max(parseInt(q.page) || 1, 1);
@@ -69,7 +69,7 @@ exports.listItems = asyncHandler(async (req, res) => {
   if (req.query.restaurant) filter.restaurant = req.query.restaurant;
   if (req.query.q) filter.name = new RegExp(String(req.query.q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
   const [items, total] = await Promise.all([
-    Item.find(filter).populate('restaurant', 'name').sort('-createdAt').skip(skip).limit(limit),
+    Item.find(filter).populate('restaurant', 'name i18n').sort('-createdAt').skip(skip).limit(limit),
     Item.countDocuments(filter),
   ]);
   ok(res, { items, page, pages: Math.ceil(total / limit), total });
@@ -117,7 +117,7 @@ exports.listOrders = asyncHandler(async (req, res) => {
   const [orders, total] = await Promise.all([
     Order.find(filter)
       .populate('user', 'name phone')
-      .populate('restaurant', 'name')
+      .populate('restaurant', 'name i18n')
       .populate('deliveryBoy', 'name phone')
       .sort('-createdAt')
       .skip(skip)

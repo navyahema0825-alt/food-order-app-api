@@ -3,7 +3,7 @@ const { AppError, asyncHandler, ok } = require('../utils/helpers');
 const { updateOrderStatus } = require('../utils/orderStatus');
 const { emitTo } = require('../utils/io');
 
-const withRefs = (q) => q.populate('restaurant', 'name address location image').populate('user', 'name phone');
+const withRefs = (q) => q.populate('restaurant', 'name address location image i18n').populate('user', 'name phone');
 
 exports.available = asyncHandler(async (req, res) => {
   const orders = await withRefs(Order.find({ status: 'ready', deliveryBoy: null })).sort('createdAt');

@@ -10,7 +10,7 @@ exports.listRestaurants = asyncHandler(async (req, res) => {
   const filter = { isActive: true };
   if (req.query.q) {
     const re = new RegExp(esc(req.query.q), 'i');
-    filter.$or = [{ name: re }, { cuisine: re }];
+    filter.$or = ['name', 'cuisine', 'i18n.hi.name', 'i18n.te.name', 'i18n.hi.cuisine', 'i18n.te.cuisine'].map((f) => ({ [f]: re }));
   }
   const [restaurants, total] = await Promise.all([
     Restaurant.find(filter).sort('-createdAt').skip((page - 1) * limit).limit(limit),
@@ -30,7 +30,10 @@ exports.listItems = asyncHandler(async (req, res) => {
   const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 50);
   const activeIds = await Restaurant.find({ isActive: true }).distinct('_id');
   const filter = { restaurant: { $in: activeIds } };
-  if (req.query.q) filter.name = new RegExp(esc(req.query.q), 'i');
-  const items = await Item.find(filter).populate('restaurant', 'name').limit(limit);
+  if (req.query.q) {
+    const re = new RegExp(esc(req.query.q), 'i');
+    filter.$or = ['name', 'i18n.hi.name', 'i18n.te.name'].map((f) => ({ [f]: re }));
+  }
+  const items = await Item.find(filter).populate('restaurant', 'name i18n').limit(limit);
   ok(res, { items });
 });

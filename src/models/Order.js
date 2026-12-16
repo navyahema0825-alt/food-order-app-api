@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const i18n = require('./i18n');
 
 const STATUSES = ['placed', 'preparing', 'ready', 'out_for_delivery', 'delivered'];
 
@@ -11,6 +12,7 @@ const orderSchema = new mongoose.Schema(
         _id: false,
         item: { type: mongoose.Schema.Types.ObjectId, ref: 'Item' },
         name: String,
+        i18n,
         price: Number,
         qty: Number,
       },

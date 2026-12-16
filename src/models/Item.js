@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const i18n = require('./i18n');
 
 const itemSchema = new mongoose.Schema(
   {
@@ -10,6 +11,7 @@ const itemSchema = new mongoose.Schema(
     category: { type: String, trim: true, default: 'General' },
     isVeg: { type: Boolean, default: true },
     isAvailable: { type: Boolean, default: true },
+    i18n,
   },
   { timestamps: true }
 );

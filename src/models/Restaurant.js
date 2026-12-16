@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const i18n = require('./i18n');
 
 const restaurantSchema = new mongoose.Schema(
   {
@@ -10,6 +11,7 @@ const restaurantSchema = new mongoose.Schema(
     location: { lat: Number, lng: Number },
     deliveryFee: { type: Number, default: 30, min: 0 },
     isActive: { type: Boolean, default: true },
+    i18n,
   },
   { timestamps: true }
 );
